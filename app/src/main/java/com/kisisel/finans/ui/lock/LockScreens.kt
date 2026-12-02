@@ -36,6 +36,7 @@ import com.kisisel.finans.security.LockState
 import com.kisisel.finans.ui.common.PasswordField
 import kotlinx.coroutines.delay
 import kotlin.math.ceil
+import com.kisisel.finans.ui.common.ErrorText
 
 /** Kilit durumuna göre kurulum, kilit ekranı veya uygulama içeriğini gösterir. */
 @Composable
@@ -72,7 +73,7 @@ private fun SetupScreen(vm: LockViewModel) {
             confirm, { confirm = it }, "Parolayı tekrar girin",
             imeAction = ImeAction.Done, onImeAction = { vm.setup(password, confirm) }
         )
-        ui.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        ui.error?.let { ErrorText(it) }
         Text(
             "Önemli: Parolanızı unutursanız kurtarılamaz. Veriler cihazda şifreli tutulur; kurtarma yolu, " +
                 "önceden aldığınız şifreli yedekten geri yükleme veya verileri silip baştan başlamaktır.",
@@ -149,7 +150,7 @@ private fun LockScreen(vm: LockViewModel) {
                 color = MaterialTheme.colorScheme.error
             )
         } else {
-            ui.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            ui.error?.let { ErrorText(it) }
         }
 
         Button(

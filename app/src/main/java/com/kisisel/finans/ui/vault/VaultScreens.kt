@@ -38,6 +38,9 @@ import com.kisisel.finans.vault.PasswordReuse
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
+import com.kisisel.finans.ui.common.EmptyState
+import androidx.compose.material.icons.filled.Search
+import com.kisisel.finans.ui.common.ErrorText
 
 // ======================= Liste =======================
 @OptIn(ExperimentalMaterial3Api::class)
@@ -88,14 +91,14 @@ fun VaultListScreen(onBack: () -> Unit, onOpenItem: (Long) -> Unit, onAdd: () ->
                 ) {
                     if (s.loaded && s.total == 0) {
                         item {
-                            Text(
-                                "Henüz kayıt yok. \"Ekle\" ile hesap, site veya uygulama şifrelerinizi kaydedin. " +
-                                    "Şifreler cihazda şifreli veritabanında tutulur ve yedeğe (yedek parolanızla şifrelenmiş olarak) dahil edilir.",
-                                modifier = Modifier.padding(vertical = 16.dp)
+                            EmptyState(
+                                icon = Icons.Filled.Lock,
+                                title = "Kasa boş",
+                                message = "\"Ekle\" ile hesap, site veya uygulama şifrelerinizi kaydedin. Şifreler cihazda şifreli veritabanında tutulur ve yedeğe (yedek parolanızla şifrelenmiş olarak) dahil edilir."
                             )
                         }
                     } else if (s.loaded && s.items.isEmpty()) {
-                        item { Text("Eşleşen kayıt yok.", modifier = Modifier.padding(vertical = 16.dp)) }
+                        item { EmptyState(Icons.Filled.Search, "Eşleşen kayıt yok", "Aramayı değiştirmeyi deneyin.") }
                     }
                     items(s.items, key = { it.id }) { row ->
                         Card(onClick = { onOpenItem(row.id) }, modifier = Modifier.fillMaxWidth()) {
@@ -164,7 +167,7 @@ fun VaultItemScreen(onBack: () -> Unit, onEdit: (Long) -> Unit) {
                     if (item.url.isNotBlank()) DetailRow("Adres", item.url, onCopy = { copy("Adres", item.url) })
                     if (item.note.isNotBlank()) DetailRow("Not", item.note, onCopy = null)
 
-                    s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                    s.error?.let { ErrorText(it) }
                     Button(onClick = { onEdit(item.id) }, modifier = Modifier.fillMaxWidth()) { Text("Düzenle") }
                     OutlinedButton(onClick = { confirmDelete = true }, modifier = Modifier.fillMaxWidth()) {
                         Text("Sil", color = MaterialTheme.colorScheme.error)
@@ -320,7 +323,7 @@ fun VaultEditScreen(onBack: () -> Unit, onDone: () -> Unit) {
                     value = s.note, onValueChange = vm::onNote, label = { Text("Not (isteğe bağlı)") },
                     minLines = 3, modifier = Modifier.fillMaxWidth()
                 )
-                s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                s.error?.let { ErrorText(it) }
                 Button(
                     onClick = { vm.save(onDone) },
                     enabled = !s.saving && !s.loading,

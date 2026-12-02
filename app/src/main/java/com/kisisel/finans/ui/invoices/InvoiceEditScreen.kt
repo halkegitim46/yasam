@@ -43,6 +43,7 @@ import com.kisisel.finans.ui.common.DropdownField
 import com.kisisel.finans.ui.common.label
 import com.kisisel.finans.ui.common.tr
 import java.time.LocalDate
+import com.kisisel.finans.ui.common.ErrorText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -156,7 +157,7 @@ fun InvoiceEditScreen(
                 )
             }
 
-            s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            s.error?.let { ErrorText(it) }
 
             Button(
                 onClick = { vm.save(onDone) },

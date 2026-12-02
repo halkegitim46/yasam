@@ -32,6 +32,12 @@ import com.kisisel.finans.ui.theme.KisiselFinansTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import androidx.activity.SystemBarStyle
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.kisisel.finans.ui.theme.ThemeMode
+import com.kisisel.finans.ui.theme.ThemePreferences
 
 /** BiometricPrompt FragmentActivity gerektirir; Compose ile kullanımı aynıdır. */
 @AndroidEntryPoint
@@ -41,6 +47,7 @@ class MainActivity : FragmentActivity() {
     @Inject lateinit var securityStore: SecurityStore
     @Inject lateinit var dayTicker: DayTicker
     @Inject lateinit var vaultAccess: VaultAccess
+    @Inject lateinit var themePreferences: ThemePreferences
 
     /** Bildirime dokunulunca açılacak fatura dönemi. Uygulama kilitliyse kilit açılana kadar bekler. */
     private var pendingRoute by mutableStateOf<String?>(null)
@@ -61,7 +68,17 @@ class MainActivity : FragmentActivity() {
         }
 
         setContent {
-            KisiselFinansTheme {
+            val themeMode by themePreferences.mode.collectAsStateWithLifecycle(initialValue = ThemeMode.SYSTEM)
+            val darkTheme = themeMode.isDark(isSystemInDarkTheme())
+            // Kip değişince sistem çubuklarının açık/koyu görünümü de güncellenir (kenardan kenara).
+            DisposableEffect(darkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT) { darkTheme },
+                    navigationBarStyle = SystemBarStyle.auto(0xE6FFFFFF.toInt(), 0x801B1B1B.toInt()) { darkTheme }
+                )
+                onDispose { }
+            }
+            KisiselFinansTheme(darkTheme = darkTheme) {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     LockGate {
                         // Veritabanı doğrulanmadan uygulama içeriği oluşturulmaz (çökme yerine kurtarma ekranı).

@@ -26,6 +26,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.kisisel.finans.ui.theme.ThemePreferences
+import com.kisisel.finans.ui.theme.ThemeMode
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
@@ -34,11 +36,20 @@ class SettingsViewModel @Inject constructor(
     private val auth: AuthService,
     private val manager: AppLockManager,
     private val resetter: AppResetter,
-    private val reminderPrefs: ReminderPrefs
+    private val reminderPrefs: ReminderPrefs,
+    private val themePreferences: ThemePreferences
 ) : ViewModel() {
 
     val settings: StateFlow<SecuritySettings> = store.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SecuritySettings())
+
+    /** Görünüm kipi (sistem / açık / koyu). */
+    val themeMode: StateFlow<ThemeMode> = themePreferences.mode
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThemeMode.SYSTEM)
+
+    fun setThemeMode(mode: ThemeMode) {
+        viewModelScope.launch { themePreferences.setMode(mode) }
+    }
 
     /** Borç/alacak vade hatırlatmaları (varsayılan açık). */
     val claimReminders: StateFlow<Boolean> = reminderPrefs.claimRemindersFlow

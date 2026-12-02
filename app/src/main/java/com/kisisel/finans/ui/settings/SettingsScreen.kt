@@ -53,6 +53,8 @@ import com.kisisel.finans.ui.lock.BiometricHelper
 import com.kisisel.finans.ui.lock.ResetConfirmDialog
 import com.kisisel.finans.ui.lock.findFragmentActivity
 import com.kisisel.finans.ui.navigation.MenuNavigationIcon
+import com.kisisel.finans.ui.common.asHeading
+import com.kisisel.finans.ui.common.ErrorText
 
 private enum class SettingsDialog { PASSWORD, PIN_SET, PIN_REMOVE, RESET, DELETE_LEGACY }
 
@@ -62,6 +64,7 @@ fun SettingsScreen(onOpenVault: () -> Unit, vm: SettingsViewModel = hiltViewMode
     val s by vm.settings.collectAsStateWithLifecycle()
     val legacyExists by vm.legacyExists.collectAsStateWithLifecycle()
     val claimReminders by vm.claimReminders.collectAsStateWithLifecycle()
+    val themeMode by vm.themeMode.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val activity = remember(context) { context.findFragmentActivity() }
     val biometricAvailable = remember { BiometricHelper.isAvailable(context) }
@@ -80,6 +83,11 @@ fun SettingsScreen(onOpenVault: () -> Unit, vm: SettingsViewModel = hiltViewMode
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            item {
+                Section("Görünüm") {
+                    ThemeModeSelector(selected = themeMode, onSelect = vm::setThemeMode)
+                }
+            }
             item {
                 Section("Güvenlik") {
                     SettingRow(
@@ -249,7 +257,7 @@ fun SettingsScreen(onOpenVault: () -> Unit, vm: SettingsViewModel = hiltViewMode
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.asHeading())
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) { content() }
         }
@@ -296,7 +304,7 @@ private fun ChangePasswordDialog(
                 PasswordField(old, { old = it; error = null }, "Mevcut parola")
                 PasswordField(new1, { new1 = it; error = null }, "Yeni parola (en az 8 karakter)")
                 PasswordField(new2, { new2 = it; error = null }, "Yeni parola (tekrar)", imeAction = ImeAction.Done)
-                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                error?.let { ErrorText(it) }
             }
         },
         confirmButton = {
@@ -333,7 +341,7 @@ private fun SetPinDialog(
                     keyboardType = KeyboardType.NumberPassword
                 )
                 PasswordField(password, { password = it; error = null }, "Mevcut parolanız", imeAction = ImeAction.Done)
-                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                error?.let { ErrorText(it) }
             }
         },
         confirmButton = {

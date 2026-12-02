@@ -34,6 +34,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import com.kisisel.finans.core.TurkishLocale
 import com.kisisel.finans.core.DateFormats
+import com.kisisel.finans.ui.common.ErrorText
 
 private val DATE_TIME: DateTimeFormatter = DateFormats.DATE_TIME
 
@@ -139,7 +140,7 @@ private fun ExportPasswordDialog(
                 )
                 PasswordField(password, { password = it; error = null }, "Yedek parolası (en az 8 karakter)")
                 PasswordField(confirm, { confirm = it; error = null }, "Parolayı tekrar girin", imeAction = ImeAction.Done)
-                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                error?.let { ErrorText(it) }
             }
         },
         confirmButton = {
@@ -168,7 +169,7 @@ private fun RestorePasswordDialog(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Yedeği alırken belirlediğiniz yedek parolasını girin.", style = MaterialTheme.typography.bodySmall)
                 PasswordField(password, { password = it; error = null }, "Yedek parolası", imeAction = ImeAction.Done)
-                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                error?.let { ErrorText(it) }
             }
         },
         confirmButton = {

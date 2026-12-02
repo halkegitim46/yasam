@@ -14,6 +14,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kisisel.finans.agenda.AgendaEntry
+import com.kisisel.finans.ui.common.EmptyState
+import androidx.compose.material.icons.filled.Event
+import com.kisisel.finans.ui.common.asHeading
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,17 +73,22 @@ fun AgendaScreen(
         ) {
             if (state.loaded && view.overdue.isEmpty() && view.days.isEmpty() && view.done.isEmpty()) {
                 item {
-                    Text(
-                        "Ajandanız boş. Faturalar, vadesi olan borç/alacaklar ve notlarınız burada günlere göre görünür. " +
-                            "\"Not ekle\" ile tarih ve saatli hatırlatıcı kurabilirsiniz.",
-                        modifier = Modifier.padding(vertical = 16.dp)
+                    EmptyState(
+                        icon = Icons.Filled.Event,
+                        title = "Ajandanız boş",
+                        message = "Faturalar, vadesi olan borç/alacaklar ve notlarınız burada günlere göre görünür. \"Not ekle\" ile tarih ve saatli hatırlatıcı kurabilirsiniz."
                     )
                 }
             }
 
             if (view.overdue.isNotEmpty()) {
                 item(key = "h-overdue") {
-                    Text("Geciken (${view.overdue.size})", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.error)
+                    Text(
+                        "Geciken (${view.overdue.size})",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.asHeading()
+                    )
                 }
                 items(view.overdue, key = { "o" + agendaEntryKey(it) }) { e ->
                     AgendaEntryCard(e, today, onClick = { open(e) }, onToggleDone = toggle(e))
@@ -92,7 +100,7 @@ fun AgendaScreen(
                     Text(
                         agendaDayLabel(day.date, today),
                         style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(top = 8.dp)
+                        modifier = Modifier.padding(top = 8.dp).asHeading()
                     )
                 }
                 items(day.entries, key = { "d${day.date}" + agendaEntryKey(it) }) { e ->

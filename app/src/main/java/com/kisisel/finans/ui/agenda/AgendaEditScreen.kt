@@ -14,6 +14,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kisisel.finans.ui.common.ConfirmDialog
 import com.kisisel.finans.ui.common.DateField
 import com.kisisel.finans.ui.common.DropdownField
+import com.kisisel.finans.ui.common.ErrorText
 
 private fun timeText(minutes: Int) = "%02d:%02d".format(minutes / 60, minutes % 60)
 
@@ -87,7 +88,7 @@ fun AgendaEditScreen(
                 Text("Saat seçilmezse hatırlatma o günün 09:00'unda yapılır.", style = MaterialTheme.typography.bodySmall)
             }
 
-            s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            s.error?.let { ErrorText(it) }
 
             Button(
                 onClick = { vm.save(onDone) },

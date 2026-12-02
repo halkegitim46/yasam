@@ -63,6 +63,8 @@ import com.kisisel.finans.ui.common.rememberNotificationsEnabled
 import com.kisisel.finans.ui.common.tr
 import com.kisisel.finans.ui.navigation.MenuNavigationIcon
 import com.kisisel.finans.ui.persons.EntryDialog
+import com.kisisel.finans.ui.common.asHeading
+import androidx.compose.ui.semantics.semantics
 
 private sealed interface HomeDialog {
     data object PickPaymentKind : HomeDialog
@@ -216,7 +218,7 @@ private fun WelcomeCard(onAddPerson: () -> Unit) {
 @Composable
 private fun SummaryCard(t: DashboardTotals) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -268,7 +270,7 @@ private fun QuickAction(icon: ImageVector, label: String, onClick: () -> Unit, m
             Icon(icon, contentDescription = label)
         }
         Spacer(Modifier.height(4.dp))
-        Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 1)
+        Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
     }
 }
 
@@ -279,7 +281,7 @@ private fun SectionHeader(title: String, action: String, onAction: () -> Unit, i
             title,
             style = MaterialTheme.typography.titleMedium,
             color = if (isAlert) MaterialTheme.colorScheme.error else Color.Unspecified,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f).asHeading()
         )
         TextButton(onClick = onAction) { Text(action) }
     }

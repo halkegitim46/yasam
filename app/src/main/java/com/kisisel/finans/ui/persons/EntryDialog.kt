@@ -7,7 +7,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -25,6 +24,7 @@ import com.kisisel.finans.ui.common.AmountField
 import com.kisisel.finans.ui.common.DateField
 import java.time.LocalDate
 import java.util.UUID
+import com.kisisel.finans.ui.common.ErrorText
 
 /**
  * Tutar/tarih/açıklama giriş penceresi. Pencere açılırken üretilen anahtar (key) çift
@@ -81,7 +81,7 @@ fun EntryDialog(
                     label = { Text("Açıklama") },
                     modifier = Modifier.fillMaxWidth()
                 )
-                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                error?.let { ErrorText(it) }
             }
         },
         confirmButton = {

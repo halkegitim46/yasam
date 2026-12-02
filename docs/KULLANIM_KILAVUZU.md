@@ -41,6 +41,10 @@ Her faturada seçersiniz: 7 gün önce, 3 gün önce, 1 gün önce, vade günü 
 Bildirimde fatura adı, tutar ve son ödeme tarihi vardır; kilit ekranında yalnızca "Fatura hatırlatması" görünür. Dokununca ilgili fatura açılır
 (uygulama kilitliyse önce kilit açılır). Ödenmiş faturalar için bildirim gönderilmez. Bildirimler gelmezse Ayarlar → Bildirim ve Pil kısayollarını kullanın.
 
+## 5. Görünüm (karanlık tema)
+**Ayarlar → Görünüm**: **Sistemi izle** (varsayılan), **Açık** veya **Koyu**. Seçim anında uygulanır ve cihazda saklanır (yedeğe girmez). Renkler tüm ekranlarda aynı paletten gelir; metin/zemin çiftleri erişilebilirlik kontrast ölçütlerini (WCAG AA/AAA) sağlar.
+Ekran okuyucu (TalkBack) kullanıyorsanız: bölüm başlıkları başlık olarak, "Arşivlenenleri göster" gibi anahtarlar tüm satırıyla tek bir anahtar olarak, form hataları değiştiğinde otomatik okunur; boş listeler kısa bir başlık ve yönlendirme metni verir.
+
 ## 5a. Yan menü (hamburger)
 Ana bölümlerin (Anasayfa, Kişiler, Faturalar, İşlemler, Raporlar, Ayarlar) sol üst köşesindeki **☰** düğmesine dokunarak ya da ekranı soldan sağa kaydırarak yan menüyü açarsınız. Menüde altı ana bölümün yanı sıra **Ajanda** ve **Şifre Kasası** da vardır. Geri tuşu açık menüyü kapatır.
 

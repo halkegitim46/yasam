@@ -35,6 +35,7 @@ import kotlinx.coroutines.launch
 import java.time.Clock
 import javax.inject.Inject
 import kotlin.math.ceil
+import com.kisisel.finans.ui.common.ErrorText
 
 data class VaultUnlockUi(
     val pinSet: Boolean = false,
@@ -167,7 +168,7 @@ private fun VaultUnlockContent(vm: VaultUnlockViewModel, onBack: () -> Unit) {
                 keyboardType = if (pinMode) KeyboardType.NumberPassword else KeyboardType.Password,
                 isError = ui.error != null
             )
-            ui.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            ui.error?.let { ErrorText(it) }
             Button(
                 onClick = { if (pinMode) vm.submitPin(secret) else vm.submitPassword(secret) },
                 enabled = secret.isNotEmpty() && !ui.busy,

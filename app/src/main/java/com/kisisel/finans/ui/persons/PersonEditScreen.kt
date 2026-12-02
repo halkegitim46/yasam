@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kisisel.finans.ui.common.AmountField
+import com.kisisel.finans.ui.common.ErrorText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -98,7 +99,7 @@ fun PersonEditScreen(
                 )
             }
 
-            s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            s.error?.let { ErrorText(it) }
 
             Button(
                 onClick = { vm.save(onSaved) },

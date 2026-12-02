@@ -53,6 +53,7 @@ import com.kisisel.finans.ui.common.dueStatusText
 import com.kisisel.finans.ui.common.label
 import com.kisisel.finans.ui.common.tr
 import java.time.LocalDate
+import com.kisisel.finans.ui.common.ErrorText
 
 private enum class InvoiceDialog { AMOUNT, PAY, UNDO, CANCEL }
 
@@ -231,7 +232,7 @@ private fun AmountDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 AmountField(value = text, onValueChange = { text = it; error = null }, label = "Tutar")
-                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                error?.let { ErrorText(it) }
             }
         },
         confirmButton = {
@@ -274,7 +275,7 @@ private fun PayDialog(
                     }
                 )
                 DateField(label = "Ödeme tarihi", epochDay = day, onChange = { day = it })
-                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                error?.let { ErrorText(it) }
             }
         },
         confirmButton = {

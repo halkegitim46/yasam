@@ -43,6 +43,8 @@ import com.kisisel.finans.ui.common.label
 import com.kisisel.finans.ui.common.tr
 import java.time.LocalDate
 import com.kisisel.finans.ui.navigation.MenuNavigationIcon
+import com.kisisel.finans.ui.common.EmptyState
+import androidx.compose.material.icons.filled.Receipt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,20 +80,20 @@ fun InvoiceListScreen(
             ) {
                 when (tab) {
                     0 -> {
-                        if (state.loaded && state.pending.isEmpty()) item { Text("Bekleyen fatura yok.") }
+                        if (state.loaded && state.pending.isEmpty()) item { EmptyState(Icons.Filled.Receipt, "Bekleyen fatura yok", "Vadesi gelen ve ödenmemiş faturalar burada listelenir.") }
                         items(state.pending, key = { it.id }) {
                             OccurrenceCard(it, state.today, showPaidDate = false) { onOpenOccurrence(it.id) }
                         }
                     }
                     1 -> {
-                        if (state.loaded && state.paid.isEmpty()) item { Text("Henüz ödenmiş fatura yok.") }
+                        if (state.loaded && state.paid.isEmpty()) item { EmptyState(Icons.Filled.Receipt, "Henüz ödenmiş fatura yok", "Ödediğiniz faturalar burada görünür.") }
                         items(state.paid, key = { it.id }) {
                             OccurrenceCard(it, state.today, showPaidDate = true) { onOpenOccurrence(it.id) }
                         }
                     }
                     else -> {
                         if (state.loaded && state.templates.isEmpty()) {
-                            item { Text("Henüz fatura tanımı yok. \"Fatura ekle\" ile başlayın.") }
+                            item { EmptyState(Icons.Filled.Receipt, "Henüz fatura tanımı yok", "\"Fatura ekle\" ile düzenli faturalarınızı tanımlayın; dönemleri otomatik oluşur.") }
                         }
                         items(state.templates, key = { it.id }) {
                             TemplateCard(it) { onOpenTemplate(it.id) }

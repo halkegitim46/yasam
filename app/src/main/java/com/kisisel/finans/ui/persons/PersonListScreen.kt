@@ -20,7 +20,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -33,6 +32,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kisisel.finans.core.Money
 import com.kisisel.finans.ui.navigation.MenuNavigationIcon
+import com.kisisel.finans.ui.common.SwitchRow
+import com.kisisel.finans.ui.common.EmptyState
+import androidx.compose.material.icons.filled.Person
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,23 +65,22 @@ fun PersonListScreen(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
-            Row(
-                Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text("Arşivlenenleri göster", style = MaterialTheme.typography.bodyMedium)
-                Switch(checked = state.showArchived, onCheckedChange = vm::onShowArchivedChange)
-            }
+            SwitchRow("Arşivlenenleri göster", state.showArchived, vm::onShowArchivedChange)
 
             if (state.loaded && state.rows.isEmpty()) {
-                Text(
-                    text = when {
-                        state.query.isNotBlank() -> "Aramayla eşleşen kişi yok."
-                        state.showArchived -> "Arşivlenmiş kişi yok."
-                        else -> "Henüz kişi yok. Başlamak için \"Kişi ekle\"ye dokunun."
+                val searching = state.query.isNotBlank()
+                EmptyState(
+                    icon = if (searching) Icons.Filled.Search else Icons.Filled.Person,
+                    title = when {
+                        searching -> "Eşleşen kişi yok"
+                        state.showArchived -> "Arşivlenmiş kişi yok"
+                        else -> "Henüz kişi yok"
                     },
-                    modifier = Modifier.padding(vertical = 24.dp)
+                    message = when {
+                        searching -> "Arama sözcüğünü değiştirmeyi deneyin."
+                        state.showArchived -> "Arşivlediğiniz kişiler burada görünür."
+                        else -> "Alacak, borç ve faturaları takip etmek için \"Kişi ekle\" ile ilk kişiyi ekleyin."
+                    }
                 )
             }
 
